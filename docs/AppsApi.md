@@ -4,7 +4,11 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**add_to_app_queue**](AppsApi.md#add_to_app_queue) | **POST** /api/apps/queue | Add operation(s) to the app queue
+[**cancel_app_queue**](AppsApi.md#cancel_app_queue) | **POST** /api/apps/queue/cancel | Cancel operation or clear the app queue
+[**get_app_queue**](AppsApi.md#get_app_queue) | **GET** /api/apps/queue | Get the app queue contents
 [**get_app_settings**](AppsApi.md#get_app_settings) | **GET** /api/apps/settings | Get application settings
+[**get_running_app**](AppsApi.md#get_running_app) | **GET** /api/apps/running | Get the running application
 [**install_app**](AppsApi.md#install_app) | **POST** /api/apps/install | Install a staged JavaScript application
 [**launch_app**](AppsApi.md#launch_app) | **POST** /api/apps/launch | Launch an installed JavaScript application
 [**list_apps**](AppsApi.md#list_apps) | **GET** /api/apps/list | List installed JavaScript applications
@@ -14,6 +18,251 @@ Method | HTTP request | Description
 [**set_app_settings**](AppsApi.md#set_app_settings) | **PUT** /api/apps/settings | Set application settings
 [**stage_app**](AppsApi.md#stage_app) | **POST** /api/apps/stage | Stage a JavaScript application for installation
 
+
+# **add_to_app_queue**
+> AppQueueAddResponse add_to_app_queue(app_queue_add_request)
+
+Add operation(s) to the app queue
+
+Add specified operations to the app management queue.
+
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import busybar_python_sdk
+from busybar_python_sdk.models.app_queue_add_request import AppQueueAddRequest
+from busybar_python_sdk.models.app_queue_add_response import AppQueueAddResponse
+from busybar_python_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = busybar_python_sdk.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with busybar_python_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = busybar_python_sdk.AppsApi(api_client)
+    app_queue_add_request = {"operations":[{"app_id":"com.author.example-app","operation":{"type":"install","url":"https://author.com/apps/example-app.tgz","version":"1.2.3"}}]} # AppQueueAddRequest | 
+
+    try:
+        # Add operation(s) to the app queue
+        api_response = api_instance.add_to_app_queue(app_queue_add_request)
+        print("The response of AppsApi->add_to_app_queue:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppsApi->add_to_app_queue: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_queue_add_request** | [**AppQueueAddRequest**](AppQueueAddRequest.md)|  | 
+
+### Return type
+
+[**AppQueueAddResponse**](AppQueueAddResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Enqueue results |  -  |
+**400** | Failed to parse request or invalid value |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **cancel_app_queue**
+> SuccessResponse cancel_app_queue(cancel_app_queue_request)
+
+Cancel operation or clear the app queue
+
+Cancel a queued operation by its queue ID, or clear the entire queue.
+
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import busybar_python_sdk
+from busybar_python_sdk.models.cancel_app_queue_request import CancelAppQueueRequest
+from busybar_python_sdk.models.success_response import SuccessResponse
+from busybar_python_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = busybar_python_sdk.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with busybar_python_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = busybar_python_sdk.AppsApi(api_client)
+    cancel_app_queue_request = {"item_id":42} # CancelAppQueueRequest | 
+
+    try:
+        # Cancel operation or clear the app queue
+        api_response = api_instance.cancel_app_queue(cancel_app_queue_request)
+        print("The response of AppsApi->cancel_app_queue:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppsApi->cancel_app_queue: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cancel_app_queue_request** | [**CancelAppQueueRequest**](CancelAppQueueRequest.md)|  | 
+
+### Return type
+
+[**SuccessResponse**](SuccessResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Item(s) removed from queue or entire queue cleared.  |  -  |
+**400** | Failed to parse request or invalid value |  -  |
+**404** | Item with requested ID is not found.  |  -  |
+**500** | Unknown internal error has occurred.  |  -  |
+**503** | Operation is taking too long.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_app_queue**
+> AppQueueGetResponse get_app_queue()
+
+Get the app queue contents
+
+Get the current status of the app management queue.
+
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import busybar_python_sdk
+from busybar_python_sdk.models.app_queue_get_response import AppQueueGetResponse
+from busybar_python_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = busybar_python_sdk.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with busybar_python_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = busybar_python_sdk.AppsApi(api_client)
+
+    try:
+        # Get the app queue contents
+        api_response = api_instance.get_app_queue()
+        print("The response of AppsApi->get_app_queue:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppsApi->get_app_queue: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AppQueueGetResponse**](AppQueueGetResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Got status successfully.  |  -  |
+**500** | Unknown internal error has occurred.  |  -  |
+**503** | Operation is taking too long.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_app_settings**
 > AppSettingsDocument get_app_settings(app_id)
@@ -97,6 +346,84 @@ Name | Type | Description  | Notes
 **404** | Unknown or invalid application, or no settings |  -  |
 **503** | Invalid settings schema or failed to build the document |  -  |
 **508** | Storage error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_running_app**
+> AppRunningResult get_running_app()
+
+Get the running application
+
+Returns the ID of the currently running JavaScript application.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import busybar_python_sdk
+from busybar_python_sdk.models.app_running_result import AppRunningResult
+from busybar_python_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost
+# See configuration.py for a list of all supported configuration parameters.
+configuration = busybar_python_sdk.Configuration(
+    host = "http://localhost"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with busybar_python_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = busybar_python_sdk.AppsApi(api_client)
+
+    try:
+        # Get the running application
+        api_response = api_instance.get_running_app()
+        print("The response of AppsApi->get_running_app:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppsApi->get_running_app: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AppRunningResult**](AppRunningResult.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Done successfully |  -  |
+**404** | No app is running |  -  |
+**500** | Unknown internal error |  -  |
+**503** | Operation timeout |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -493,7 +820,10 @@ Name | Type | Description  | Notes
 **200** | Done successfully |  -  |
 **404** | App with given ID was not found |  -  |
 **400** | Missing application id |  -  |
-**503** | Failed to quit from the application that needs to be uninstalled.  |  -  |
+**409** | Queued operations are present |  -  |
+**500** | Unknown internal error |  -  |
+**503** | Internal error. Possible causes: - Failed to quit from the application that needs to be uninstalled. - Installer system service is not responding.  |  -  |
+**508** | Filesystem error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -916,7 +916,7 @@ with busybar_python_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = busybar_python_sdk.SettingsApi(api_client)
     mode = 'key' # str | Access mode
-    key = '12345678' # str | Access key (4-10 digits length). Required when mode is \"key\". (optional)
+    key = '12345678' # str | Access key (4-32 characters). Required when mode is \"key\". (optional)
 
     try:
         # Set HTTP API access over Wi-Fi configuration
@@ -935,7 +935,7 @@ with busybar_python_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **mode** | **str**| Access mode | 
- **key** | **str**| Access key (4-10 digits length). Required when mode is \&quot;key\&quot;. | [optional] 
+ **key** | **str**| Access key (4-32 characters). Required when mode is \&quot;key\&quot;. | [optional] 
 
 ### Return type
 

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **application_name** | **str** | Application name for organizing assets | 
-**priority** | **int** | Draw priority in the range [1, 100] inclusive. A draw request is accepted when its priority is greater than or equal to (&gt;&#x3D;) the priority of the currently running system app. Equal-priority requests from a different application_name override whatever is on screen. System app priority levels: stub/poweroff apps &#x3D; 0 (always preemptable), any standard built-in app &#x3D; 10, active BUSY/CUSTOM work session &#x3D; 90. The draw API only accepts values 1–100; 0 is reserved for internal use. | [optional] [default to 50]
+**priority** | **int** | Draw priority in the range [1, 100] inclusive. When nothing is drawn through this API, a draw request is accepted if its priority is greater than or equal to (&gt;&#x3D;) the priority of the currently running system app: stub/poweroff apps &#x3D; 0, any standard built-in app &#x3D; 10. A request with the same application_name as the current drawing updates it at an equal or higher priority. A request from a different application_name replaces the current drawing only with a strictly higher (&gt;) priority; an equal priority is rejected. During a BUSY or CUSTOM session (work, rest or pause), no draw request is accepted, whatever its priority. The draw API only accepts values 1–100; 0 is reserved for internal use. | [optional] [default to 50]
 **led_notification_color** | **str** | Color to blink the status LED, in #RRGGBBAA format. If not specified, the LED will not blink. | [optional] 
 **elements** | [**List[DisplayElementsElementsInner]**](DisplayElementsElementsInner.md) | Array of elements to display | 
 

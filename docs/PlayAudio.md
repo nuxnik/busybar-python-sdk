@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **application_name** | **str** | Application name for organizing assets | 
 **path** | **str** | Path to audio file within app&#39;s assets directory | 
-**stock_path** | **str** | Stock audio file name | 
+**stock_path** | **str** | Path to a stock sound, in the &lt;folder&gt;/&lt;file&gt;.snd format (for example shared/volume_change.snd). | 
 
 ## Example
 
