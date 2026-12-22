@@ -3,17 +3,50 @@
 #
 # Generate the busy bar SDK from the OPENAPI openapi.yaml spec
 #
-# The package version is read from the PACKAGE_VERSION environment
-# variable (default: 0.0.1) and flows into the generated metadata.
+# Usage: bin/build [-u]
+#   -u   First sync openapi.yaml from the newest production firmware release
+#        (see bin/sync-openapi), then build from the synced spec. Intended for
+#        local use only; CI always builds without this flag.
+#
+# The package version is read from the PACKAGE_VERSION environment variable.
+# If unset, it defaults to the OpenAPI spec's info.version, falling back to
+# 0.0.1 when the spec carries no usable version.
 #
 # The generator container runs as the calling user (--user), so that
 # the generated files are owned by that user rather than by root.
 
-VERSION="${PACKAGE_VERSION:-0.0.1}"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(dirname "$SCRIPT_DIR")"
+SPEC="$REPO_ROOT/openapi.yaml"
+
+case "${1:-}" in
+    "")
+        ;;
+    -u)
+        "$SCRIPT_DIR/sync-openapi"
+        ;;
+    *)
+        echo "usage: ${0##*/} [-u]" >&2
+        exit 2
+        ;;
+esac
+
+# Default the package version to the spec's API version (the first indented
+# `version:` key, i.e. info.version), matching what the release workflow
+# passes explicitly. Fall back to 0.0.1 if unavailable.
+SPEC_VERSION="$(sed -n 's/^[[:space:]]*version:[[:space:]]*\([0-9][0-9.]*\)[[:space:]]*$/\1/p' "$SPEC" 2>/dev/null | head -n1)"
+if [[ ! "$SPEC_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    SPEC_VERSION="0.0.1"
+fi
+VERSION="${PACKAGE_VERSION:-$SPEC_VERSION}"
+
+cd "$REPO_ROOT"
 
 docker run --rm \
     --user "$(id -u):$(id -g)" \
-    -v $PWD:/build openapitools/openapi-generator-cli generate \
+    -v "$PWD":/build openapitools/openapi-generator-cli generate \
     -i /build/openapi.yaml \
     -g python \
     -o /build \
